@@ -1,0 +1,89 @@
+firewall:
+  base_url: "https://192.168.100.50"
+  username: "admin"
+  password_prompt: true
+  ssl_verify: false
+  timeout_seconds: 30
+
+global:
+  virtual_router_name: "Global"
+  parent_interface_name: "inside"
+  parent_hardware_name: "GigabitEthernet0/1"
+  bgp_asn: 65550
+  bgp_router_id: "10.255.255.50"
+  menz_asn: 65512
+
+zones:
+  - name: "z_net_infra_ndc"
+    interface_name: "net_infra_ndc"
+    vlan: 3110
+    ip: "10.254.10.66"
+    mask: "255.255.255.252"
+    c8000_next_hop: "10.254.10.65"
+    menz_peers:
+      - "10.254.10.17"
+      - "10.254.10.21"
+    learned_prefix: "10.10.10.0/24"
+
+  - name: "z_net_infra_cdc"
+    interface_name: "net_infra_cdc"
+    vlan: 3111
+    ip: "10.254.11.66"
+    mask: "255.255.255.252"
+    c8000_next_hop: "10.254.11.65"
+    menz_peers:
+      - "10.254.11.17"
+      - "10.254.11.21"
+    learned_prefix: "10.11.10.0/24"
+
+  - name: "z_net_infra_tdc"
+    interface_name: "net_infra_tdc"
+    vlan: 3113
+    ip: "10.254.13.66"
+    mask: "255.255.255.252"
+    c8000_next_hop: "10.254.13.65"
+    menz_peers:
+      - "10.254.13.17"
+      - "10.254.13.21"
+    learned_prefix: "10.13.10.0/24"
+
+  - name: "z_bmc_ndc"
+    interface_name: "bmc_ndc"
+    vlan: 3210
+    ip: "10.254.10.82"
+    mask: "255.255.255.252"
+    c8000_next_hop: "10.254.10.81"
+    menz_peers:
+      - "10.254.10.33"
+      - "10.254.10.37"
+    learned_prefix: "10.10.20.0/24"
+
+  - name: "z_bmc_cdc"
+    interface_name: "bmc_cdc"
+    vlan: 3211
+    ip: "10.254.11.82"
+    mask: "255.255.255.252"
+    c8000_next_hop: "10.254.11.81"
+    menz_peers:
+      - "10.254.11.33"
+      - "10.254.11.37"
+    learned_prefix: "10.11.20.0/24"
+
+  - name: "z_bmc_tdc"
+    interface_name: "bmc_tdc"
+    vlan: 3213
+    ip: "10.254.13.82"
+    mask: "255.255.255.252"
+    c8000_next_hop: "10.254.13.81"
+    menz_peers:
+      - "10.254.13.33"
+      - "10.254.13.37"
+    learned_prefix: "10.13.20.0/24"
+
+bgp:
+  ebgp_multihop: 2
+  default_originate: true
+  remove_private_as: false
+  redistribute_connected: false
+  redistribute_static: false
+  network_statements: []

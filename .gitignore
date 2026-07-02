@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime artifacts
+logs/
+responses/
+*.log
+*.jsonl
+
+# Secrets
+.env
+*.env.local
+
+# PyInstaller
+*.exe
+*.spec.bak
+
+# OS
+.DS_Store
+Thumbs.db
