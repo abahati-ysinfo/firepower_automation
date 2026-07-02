@@ -46,8 +46,9 @@ if (-not (Test-Path $venvDir)) {
     Write-Host "       Created virtual environment" -ForegroundColor Green
 }
 
-$venvPython = Join-Path $venvDir "Scripts" "python.exe"
-$venvPip = Join-Path $venvDir "Scripts" "pip.exe"
+$scriptsDir = Join-Path $venvDir "Scripts"
+$venvPython = Join-Path $scriptsDir "python.exe"
+$venvPip = Join-Path $scriptsDir "pip.exe"
 
 & $venvPip install -r (Join-Path $backendDir "requirements.txt") --quiet
 Write-Host "       Python dependencies installed" -ForegroundColor Green
@@ -77,7 +78,7 @@ if (-not (Test-Path $respDir)) { New-Item -ItemType Directory -Path $respDir | O
 # 6. Start services
 Write-Host "[6/6] Starting services..." -ForegroundColor Yellow
 
-$venvUvicorn = Join-Path $venvDir "Scripts" "uvicorn.exe"
+$venvUvicorn = Join-Path $scriptsDir "uvicorn.exe"
 
 if ($DevMode) {
     # Dev mode: separate frontend dev server
